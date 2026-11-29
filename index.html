@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee"><meta name="description" content="记下食品到期日，先吃快到期的。鲜日签社群网页版，免登录，食品清单保存在本机。">
+  <title>鲜日签 · 我的保鲜柜</title>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header><span class="brand"><i aria-hidden="true"></i>鲜日签</span><span>社群试用 · 网页版</span></header>
+  <section id="home">
+    <div class="hero"><p id="today"></p><h1>我的保鲜柜</h1><button class="cream" id="create">＋ 记保质期</button></div>
+    <div id="filters" class="stats" aria-label="清单筛选"></div>
+    <div class="heading"><h2 id="listTitle">食品清单</h2><label class="camera" for="photo">拍包装</label><input id="photo" type="file" accept="image/*" class="visually-hidden"></div>
+    <div id="records"></div>
+    <p class="foot">食品清单仅保存在当前设备的浏览器中。</p>
+  </section>
+  <section id="entry" hidden>
+    <button class="back" type="button" id="back">返回清单</button>
+    <h1 id="entryTitle">记一件食品</h1>
+    <form id="form">
+      <div class="card">
+        <div id="cameraFeedback" hidden><img id="photoPreview" alt="所选食品包装"><p id="ocrStatus" role="status"></p></div>
+        <label class="field" for="name">食品名称</label><input id="name" maxlength="60" type="text" placeholder="例如：鲜牛奶" required>
+        <label class="field" for="expiry">包装上的到期日</label><input id="expiry" type="date" min="1900-01-01" max="9999-12-31" required>
+        <fieldset><legend>包装上的总保质期</legend><div id="bands"></div></fieldset>
+        <div id="custom" hidden><label class="field" for="lead">自选提醒时间</label><select id="lead"></select></div>
+        <p class="preview" id="reminder" aria-live="polite"></p>
+      </div>
+      <button class="primary" type="submit">保存到清单</button>
+    </form>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <noscript>请开启浏览器的 JavaScript 后使用鲜日签。</noscript>
+</main>
+</body></html>
