@@ -1,6 +1,8 @@
 import { formatLocalDate, isValidDate, getExpiryStatus, getReminder, SHELF_BANDS, LEAD_OPTIONS } from './dates.js'
 import { parsePackageLabel } from './package-label.js'
 
+import { startTrialStats, recordSaved } from './trial-stats.js'
+
 const $ = id => document.getElementById(id)
 const storageKey = 'xianriqian.web.foods.v1'
 const filters = [['all', '全部食品'], ['soon', '需要提醒'], ['expired', '已过期']]
@@ -148,6 +150,7 @@ $('form').onsubmit = event => {
     if (index === -1) all.push(record)
     else all[index] = record
     localStorage.setItem(storageKey, JSON.stringify(all))
+    recordSaved()
     active = 'all'
     $('message').textContent = '已保存「' + name + '」'
     location.hash = ''
@@ -199,3 +202,4 @@ document.addEventListener('visibilitychange', () => {
 })
 route()
 scheduleDateRefresh()
+startTrialStats()
